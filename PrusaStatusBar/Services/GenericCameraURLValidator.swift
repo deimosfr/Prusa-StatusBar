@@ -37,10 +37,7 @@ public enum GenericCameraURLValidator {
         case .still:
             ["http", "https"]
         }
-        guard allowed.contains(scheme) else {
-            return .invalid
-        }
-        guard URLHostValidator.isValid(host: host) else {
+        guard allowed.contains(scheme), URLHostValidator.isValid(host: host) else {
             return .invalid
         }
         return .valid(url)

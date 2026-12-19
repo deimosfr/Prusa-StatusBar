@@ -68,9 +68,9 @@ struct CameraTile: View {
     /// noise.
     private var showsLoadingSpinner: Bool {
         #if PROTOTYPE_MODE
-            return false
+            false
         #else
-            return resolveRequest() != nil && !isReady
+            resolveRequest() != nil && !isReady
         #endif
     }
 
@@ -114,9 +114,9 @@ struct CameraTile: View {
     /// showing so the popup stays in sync with the tile.
     private func currentSource() -> CameraQuickLookSource? {
         #if PROTOTYPE_MODE
-            return .prototype(label: L10n.t("dropdown.camera.preview"), systemImage: "video")
+            .prototype(label: L10n.t("dropdown.camera.preview"), systemImage: "video")
         #else
-            return resolveRequest().map(CameraQuickLookSource.stream)
+            resolveRequest().map(CameraQuickLookSource.stream)
         #endif
     }
 

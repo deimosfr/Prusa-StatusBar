@@ -73,9 +73,9 @@ struct GenericCameraTile: View {
     /// `StillImagePollerView`.
     private var showsLoadingSpinner: Bool {
         #if PROTOTYPE_MODE
-            return false
+            false
         #else
-            return shouldRenderStream && resolveStreamRequest() != nil && !isReady
+            shouldRenderStream && resolveStreamRequest() != nil && !isReady
         #endif
     }
 
@@ -102,7 +102,6 @@ struct GenericCameraTile: View {
         #endif
     }
 
-    @ViewBuilder
     private var content: some View {
         #if PROTOTYPE_MODE
             VStack(spacing: 6) {

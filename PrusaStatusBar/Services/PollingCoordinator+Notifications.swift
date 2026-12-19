@@ -93,11 +93,9 @@ extension PollingCoordinator {
         if cachedSnapshotData == nil {
             cachedSnapshotData = await snapshotService.captureForNotification()
         }
-        if let snapshot = cachedSnapshotData {
-            if let url = NotificationImage.writeTemp(data: snapshot, suggestedExtension: "jpg") {
-                return url
-            }
+        let snapshotURL = cachedSnapshotData.flatMap {
+            NotificationImage.writeTemp(data: $0, suggestedExtension: "jpg")
         }
-        return model.lastThumbnail.flatMap { NotificationImage.writeTemp(data: $0) }
+        return snapshotURL ?? model.lastThumbnail.flatMap { NotificationImage.writeTemp(data: $0) }
     }
 }

@@ -104,8 +104,7 @@ public final class PollingCoordinator {
     /// launch-while-printing case is handled by `MenuBarController` via
     /// `didPlayLaunchAnimation`.
     func bumpPrintingBurstToken(previous: PrinterState?, current: PrinterState) {
-        guard let previous else { return }
-        guard previous != .printing, current == .printing else { return }
+        guard let previous, previous != .printing, current == .printing else { return }
         model.printingBurstToken &+= 1
     }
 
@@ -227,8 +226,7 @@ public final class PollingCoordinator {
     }
 
     private func dispatchNotifications(previousState: PrinterState?, currentStatus: PrinterStatus) async {
-        guard model.notificationsEnabled else { return }
-        guard let previousState else { return }
+        guard model.notificationsEnabled, let previousState else { return }
 
         let jobKey = model.lastJob?.displayName ?? "no-file"
         let printerName = model.printerInfo?.name ?? "Your printer"

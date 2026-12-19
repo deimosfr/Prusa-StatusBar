@@ -20,14 +20,10 @@ public enum PrinterBaseURLValidator {
         guard let url = URL(string: trimmed),
               let scheme = url.scheme?.lowercased(),
               let host = url.host,
-              !host.isEmpty
+              !host.isEmpty,
+              scheme == "http" || scheme == "https",
+              URLHostValidator.isValid(host: host)
         else {
-            return .invalid
-        }
-        guard scheme == "http" || scheme == "https" else {
-            return .invalid
-        }
-        guard URLHostValidator.isValid(host: host) else {
             return .invalid
         }
         return .valid(url)
