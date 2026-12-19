@@ -304,7 +304,9 @@ public final class UserPreferences: @unchecked Sendable {
     }
 
     public var rtspURL: String? {
-        get { defaults.string(forKey: UserPreferencesKey.rtspURL) }
+        get {
+            defaults.string(forKey: UserPreferencesKey.rtspURL).map(BuddyCameraHostDeriver.normalizedStoredRTSPURL)
+        }
         set { defaults.set(newValue, forKey: UserPreferencesKey.rtspURL) }
     }
 

@@ -130,13 +130,20 @@ struct UserPreferencesTests {
         #expect(prefs.rtspURL == nil)
     }
 
-    @Test
-    func rtspURLRoundTrips() {
+    @Test(arguments: ["rtsp://192.168.94.109:554/live", "rtsp://camera.local:8554/stream/"])
+    func rtspURLRoundTrips(url: String) {
         let (prefs, _) = makePreferences()
-        prefs.rtspURL = "rtsp://192.168.94.109:554/live/"
-        #expect(prefs.rtspURL == "rtsp://192.168.94.109:554/live/")
+        prefs.rtspURL = url
+        #expect(prefs.rtspURL == url)
         prefs.rtspURL = nil
         #expect(prefs.rtspURL == nil)
+    }
+
+    @Test(arguments: ["192.168.94.109", "buddycam.local", "[fd00::1]"])
+    func legacyBuddyCameraURLIsNormalizedOnRead(host: String) {
+        let (prefs, defaults) = makePreferences()
+        defaults.set("rtsp://\(host):554/live/", forKey: UserPreferencesKey.rtspURL)
+        #expect(prefs.rtspURL == "rtsp://\(host):554/live")
     }
 
     @Test
