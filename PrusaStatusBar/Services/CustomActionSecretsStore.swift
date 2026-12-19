@@ -39,8 +39,7 @@ public final class LiveCustomActionSecretsStore: CustomActionSecretsStore, @unch
         let raw: String? = preferences.useKeychainForApiKey
             ? keychainFactory(slot).read()
             : preferences.customActionSecretPlaintext(slot: slot)
-        guard let raw, !raw.isEmpty else { return nil }
-        guard let data = raw.data(using: .utf8) else { return nil }
+        guard let raw, !raw.isEmpty, let data = raw.data(using: .utf8) else { return nil }
         return try? Self.decoder.decode(CustomActionSecrets.self, from: data)
     }
 

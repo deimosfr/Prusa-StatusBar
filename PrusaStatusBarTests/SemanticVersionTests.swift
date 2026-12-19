@@ -40,9 +40,10 @@ struct SemanticVersionTests {
 
     @Test
     func ordersMajorMinorPatch() throws {
-        #expect(try #require(SemanticVersion("1.0.0")) < SemanticVersion("2.0.0")!)
-        #expect(try #require(SemanticVersion("1.5.0")) > SemanticVersion("1.4.99")!)
-        #expect(try #require(SemanticVersion("1.5.10")) > SemanticVersion("1.5.9")!)
-        #expect(SemanticVersion("1.5.0") == SemanticVersion("v1.5.0")!)
+        #expect(try #require(SemanticVersion("1.0.0")) < #require(SemanticVersion("2.0.0")))
+        #expect(try #require(SemanticVersion("1.5.0")) > #require(SemanticVersion("1.4.99")))
+        #expect(try #require(SemanticVersion("1.5.10")) > #require(SemanticVersion("1.5.9")))
+        let prefixedVersion = try #require(SemanticVersion("v1.5.0"))
+        #expect(SemanticVersion("1.5.0") == prefixedVersion)
     }
 }

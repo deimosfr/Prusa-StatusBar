@@ -106,13 +106,12 @@ public struct GenericCameraConfig: Sendable, Equatable {
                 components.percentEncodedPassword = encodedURLComponent(password)
             }
         }
-        if components.scheme?.lowercased() == "rtsp" || components.scheme?.lowercased() == "rtsps" {
-            if rtspTransport != .tcp {
-                var items = components.queryItems ?? []
-                items.removeAll { $0.name.lowercased() == "rtsp_transport" }
-                items.append(URLQueryItem(name: "rtsp_transport", value: rtspTransport.rawValue))
-                components.queryItems = items
-            }
+        let scheme = components.scheme?.lowercased()
+        if scheme == "rtsp" || scheme == "rtsps", rtspTransport != .tcp {
+            var items = components.queryItems ?? []
+            items.removeAll { $0.name.lowercased() == "rtsp_transport" }
+            items.append(URLQueryItem(name: "rtsp_transport", value: rtspTransport.rawValue))
+            components.queryItems = items
         }
         return components.url
     }
