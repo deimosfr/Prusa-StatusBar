@@ -215,14 +215,13 @@ public final class AppModel {
         from settings: UserPreferences,
         secretsStore: CustomActionSecretsStore
     ) -> [CustomActionSlot: CustomActionConfig] {
-        let raw = settings.customActionsPublicJSON
+        let data = settings.customActionsPublicJSON.data(using: .utf8)
+        let configType = [String: CustomActionPublicConfig].self
         var publics: [CustomActionSlot: CustomActionPublicConfig] = [:]
-        if !raw.isEmpty, let data = raw.data(using: .utf8) {
-            if let decoded = try? customActionsDecoder.decode([String: CustomActionPublicConfig].self, from: data) {
-                for (key, value) in decoded {
-                    if let slot = CustomActionSlot(rawValue: key) {
-                        publics[slot] = value
-                    }
+        if let data, !data.isEmpty, let decoded = try? customActionsDecoder.decode(configType, from: data) {
+            for (key, value) in decoded {
+                if let slot = CustomActionSlot(rawValue: key) {
+                    publics[slot] = value
                 }
             }
         }

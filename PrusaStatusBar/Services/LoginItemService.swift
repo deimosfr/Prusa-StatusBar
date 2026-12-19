@@ -21,13 +21,13 @@ public protocol LoginItemService: Sendable {
         public func currentStatus() -> LoginItemStatus {
             switch SMAppService.mainApp.status {
             case .enabled:
-                return .enabled
+                .enabled
             case .requiresApproval:
-                return .requiresApproval
+                .requiresApproval
             case .notRegistered, .notFound:
-                return .disabled
+                .disabled
             @unknown default:
-                return .disabled
+                .disabled
             }
         }
 

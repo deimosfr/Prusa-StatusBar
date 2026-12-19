@@ -170,9 +170,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeClient(settings: UserPreferences, apiKeyStore: ApiKeyStore) -> PrusaLinkClient {
         #if PROTOTYPE_MODE
-            return StubPrusaLinkClient()
+            StubPrusaLinkClient()
         #else
-            return URLSessionPrusaLinkClient(configurationProvider: {
+            URLSessionPrusaLinkClient(configurationProvider: {
                 guard
                     let urlString = settings.printerBaseURL,
                     let baseURL = URL(string: urlString),
@@ -194,75 +194,75 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeReleaseClient() -> GitHubReleaseClient {
         #if PROTOTYPE_MODE
-            return StubGitHubReleaseClient()
+            StubGitHubReleaseClient()
         #else
-            return URLSessionGitHubReleaseClient()
+            URLSessionGitHubReleaseClient()
         #endif
     }
 
     private func makeKeychain() -> KeychainStore {
         #if PROTOTYPE_MODE
-            return InMemoryKeychainStore(initial: "stub-key")
+            InMemoryKeychainStore(initial: "stub-key")
         #else
-            return SystemKeychainStore()
+            SystemKeychainStore()
         #endif
     }
 
     private func makeCustomActionSecretsStore(settings: UserPreferences) -> CustomActionSecretsStore {
         #if PROTOTYPE_MODE
-            return InMemoryCustomActionSecretsStore()
+            InMemoryCustomActionSecretsStore()
         #else
-            return LiveCustomActionSecretsStore(preferences: settings)
+            LiveCustomActionSecretsStore(preferences: settings)
         #endif
     }
 
     private func makeGenericCameraSecretsStore(settings: UserPreferences) -> GenericCameraSecretsStore {
         #if PROTOTYPE_MODE
-            return InMemoryGenericCameraSecretsStore()
+            InMemoryGenericCameraSecretsStore()
         #else
-            return LiveGenericCameraSecretsStore(preferences: settings)
+            LiveGenericCameraSecretsStore(preferences: settings)
         #endif
     }
 
     private func makeCustomActionRunner() -> CustomActionRunning {
         #if PROTOTYPE_MODE
-            return StubCustomActionRunner()
+            StubCustomActionRunner()
         #else
-            return LiveCustomActionRunner()
+            LiveCustomActionRunner()
         #endif
     }
 
     private func makeRTSPProbe() -> RTSPProbing {
         #if PROTOTYPE_MODE
-            return StubRTSPProbe(stubResult: .success(
+            StubRTSPProbe(stubResult: .success(
                 RTSPDescribeInfo(sessionDescription: "Stub camera", mediaLines: ["video 0 RTP/AVP 96"])
             ))
         #else
-            return LiveRTSPProbe()
+            LiveRTSPProbe()
         #endif
     }
 
     private func makeNotificationService() -> NotificationService {
         #if PROTOTYPE_MODE
-            return StubNotificationService()
+            StubNotificationService()
         #else
-            return UNNotificationService()
+            UNNotificationService()
         #endif
     }
 
     private func makeLoginItemService() -> LoginItemService {
         #if PROTOTYPE_MODE
-            return StubLoginItemService()
+            StubLoginItemService()
         #else
-            return SMAppLoginItemService()
+            SMAppLoginItemService()
         #endif
     }
 
     private func makeCameraSnapshotService() -> CameraSnapshotService {
         #if PROTOTYPE_MODE
-            return StubCameraSnapshotService()
+            StubCameraSnapshotService()
         #else
-            return LiveCameraSnapshotService(model: model)
+            LiveCameraSnapshotService(model: model)
         #endif
     }
 

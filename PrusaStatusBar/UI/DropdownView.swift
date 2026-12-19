@@ -262,9 +262,13 @@ struct DropdownView: View {
     /// `nil` when the section should not render (idle/finished/disconnected,
     /// no cached job, or master toggle off).
     private func actionsSectionState(for presentation: Presentation) -> PrinterState? {
-        guard case let .content(status) = presentation else { return nil }
-        guard model.lastJob != nil, Self.shouldShowJobCard(state: status.state) else { return nil }
-        guard model.showJobActions else { return nil }
+        guard case let .content(status) = presentation,
+              model.lastJob != nil,
+              Self.shouldShowJobCard(state: status.state),
+              model.showJobActions
+        else {
+            return nil
+        }
         return status.state
     }
 

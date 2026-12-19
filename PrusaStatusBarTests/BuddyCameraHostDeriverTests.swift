@@ -10,19 +10,19 @@ struct BuddyCameraHostDeriverTests {
     @Test
     func ipHostDerivesCanonicalURL() throws {
         let result = BuddyCameraHostDeriver.rtspURL(forHost: "192.168.94.109")
-        #expect(try result == .success(#require(URL(string: "rtsp://192.168.94.109:554/live/"))))
+        #expect(try result == .success(#require(URL(string: "rtsp://192.168.94.109:554/live"))))
     }
 
     @Test
     func dnsHostDerivesCanonicalURL() throws {
         let result = BuddyCameraHostDeriver.rtspURL(forHost: "printer-cam.lan")
-        #expect(try result == .success(#require(URL(string: "rtsp://printer-cam.lan:554/live/"))))
+        #expect(try result == .success(#require(URL(string: "rtsp://printer-cam.lan:554/live"))))
     }
 
     @Test
     func surroundingWhitespaceIsTrimmed() throws {
         let result = BuddyCameraHostDeriver.rtspURL(forHost: "  10.0.0.5  ")
-        #expect(try result == .success(#require(URL(string: "rtsp://10.0.0.5:554/live/"))))
+        #expect(try result == .success(#require(URL(string: "rtsp://10.0.0.5:554/live"))))
     }
 
     @Test
