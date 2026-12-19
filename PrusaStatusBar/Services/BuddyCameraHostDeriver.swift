@@ -3,9 +3,12 @@ import Foundation
 /// Derives the canonical Buddy Camera RTSP URL from an IP or DNS host that
 /// the user types in the Printer tab. The full RTSP URL is what gets
 /// persisted in `UserPreferences.rtspURL`, but the user only ever sees and
-/// edits the host - the path (`/live/`) and port (`554`) are conventions of
+/// edits the host - the path (`/live`) and port (`554`) are conventions of
 /// the Prusa Buddy Camera firmware and are baked in.
 public enum BuddyCameraHostDeriver {
+    public static let rtspPort: UInt16 = 554
+    public static let rtspPath = "/live"
+
     public enum DerivationError: Error, Equatable {
         /// Caller passed an empty / whitespace-only host. Treated as "clear
         /// the preference" by the UI, not as a hard error.
@@ -18,7 +21,7 @@ public enum BuddyCameraHostDeriver {
     }
 
     /// Trim and validate a host, returning the derived
-    /// `rtsp://<host>:554/live/` URL. Hosts that look like full URLs (contain
+    /// `rtsp://<host>:554/live` URL. Hosts that look like full URLs (contain
     /// `://`) or carry an explicit port (`host:port`) are rejected so the
     /// user is nudged toward a clean host entry.
     public static func rtspURL(forHost rawHost: String) -> Result<URL, DerivationError> {
@@ -34,13 +37,25 @@ public enum BuddyCameraHostDeriver {
         if trimmed.first != "[", trimmed.contains(":") {
             return .failure(.containsSchemeOrPort)
         }
-        guard let url = URL(string: "rtsp://\(trimmed):554/live/") else {
-            return .failure(.containsSchemeOrPort)
-        }
-        guard URLHostValidator.isValid(host: trimmed) else {
+        guard let url = URL(string: "rtsp://\(trimmed):\(rtspPort)\(rtspPath)"),
+              URLHostValidator.isValid(host: trimmed)
+        else {
             return .failure(.containsSchemeOrPort)
         }
         return .success(url)
+    }
+
+    /// Older versions saved the Buddy Camera path with a trailing slash.
+    static func normalizedStoredRTSPURL(_ storedURL: String) -> String {
+        guard var components = URLComponents(string: storedURL),
+              components.scheme?.lowercased() == "rtsp",
+              components.host?.isEmpty == false,
+              components.percentEncodedPath == "\(rtspPath)/"
+        else {
+            return storedURL
+        }
+        components.percentEncodedPath = rtspPath
+        return components.string ?? storedURL
     }
 
     /// Inverse of `rtspURL(forHost:)`: extract just the host from a stored

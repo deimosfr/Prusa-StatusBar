@@ -9,6 +9,24 @@ import Testing
 ///   manual smoke tests against a real camera.
 struct RTSPProbeTests {
     @Test
+    func buddyProbeUsesLivePathWithoutTrailingSlash() async {
+        let probe = RecordingProbe()
+        _ = await probe.describe(host: "192.168.1.10")
+        #expect(await probe.requestedPath == "/live")
+    }
+
+    private actor RecordingProbe: RTSPProbing {
+        private(set) var requestedPath: String?
+
+        func describe(
+            host _: String, port _: UInt16, path: String, timeout _: TimeInterval
+        ) async -> Result<RTSPDescribeInfo, RTSPProbeError> {
+            requestedPath = path
+            return .success(RTSPDescribeInfo(sessionDescription: nil, mediaLines: []))
+        }
+    }
+
+    @Test
     func stubReturnsSuccess() async {
         let probe = StubRTSPProbe(stubResult: .success(
             RTSPDescribeInfo(sessionDescription: "Buddy Camera", mediaLines: ["video 0 RTP/AVP 96"])

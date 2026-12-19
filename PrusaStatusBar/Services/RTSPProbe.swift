@@ -30,7 +30,9 @@ public protocol RTSPProbing: Sendable {
 
 public extension RTSPProbing {
     func describe(host: String) async -> Result<RTSPDescribeInfo, RTSPProbeError> {
-        await describe(host: host, port: 554, path: "/live/", timeout: 4)
+        await describe(
+            host: host, port: BuddyCameraHostDeriver.rtspPort, path: BuddyCameraHostDeriver.rtspPath, timeout: 4
+        )
     }
 }
 
@@ -43,8 +45,8 @@ public struct LiveRTSPProbe: RTSPProbing {
 
     public func describe(
         host: String,
-        port: UInt16 = 554,
-        path: String = "/live/",
+        port: UInt16 = BuddyCameraHostDeriver.rtspPort,
+        path: String = BuddyCameraHostDeriver.rtspPath,
         timeout: TimeInterval = 4
     ) async -> Result<RTSPDescribeInfo, RTSPProbeError> {
         let trimmedHost = host.trimmingCharacters(in: .whitespacesAndNewlines)
